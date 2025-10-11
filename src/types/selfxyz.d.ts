@@ -1,7 +1,9 @@
 declare module '@selfxyz/qrcode' {
   export interface SelfApp {
-    // Add any properties you know about
-    [key: string]: any;
+    sessionId?: string;
+    endpoint?: string;
+    // Add other known properties as you discover them
+    [key: string]: unknown;
   }
 
   export class SelfAppBuilder {

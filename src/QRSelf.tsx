@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { countries, SelfQRcodeWrapper, SelfAppBuilder } from '@selfxyz/qrcode'
+import type { SelfApp } from '@selfxyz/qrcode'
 
 export default function QRSelf() {
-  const [selfApp, setSelfApp] = useState<any | null>(null)
+  const [selfApp, setSelfApp] = useState<SelfApp | null>(null)
 
   useEffect(() => {
     const userId = '0x3d7178De2A7d863629d429635db30A687A0A2f65'
