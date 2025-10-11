@@ -67,44 +67,64 @@ export default function SelfVerificationSession({
     setError(null)
 
     try {
-      // Log the selfApp object to see available methods
-      console.log('SelfApp object:', selfApp)
-      console.log('Available methods:', Object.getOwnPropertyNames(Object.getPrototypeOf(selfApp)))
+      // The SelfApp object doesn't have session retrieval methods
+      // It's just a configuration object. Let's create a comprehensive
+      // summary of what we can access and suggest next steps
       
-      let sessionResult = null
-      
-      // Try different possible method names for getting session data
-      if (typeof selfApp.getSession === 'function') {
-        sessionResult = await selfApp.getSession()
-        console.log('Session data retrieved via getSession:', sessionResult)
-      } else if (typeof selfApp.getVerificationResult === 'function') {
-        sessionResult = await selfApp.getVerificationResult()
-        console.log('Verification result retrieved via getVerificationResult:', sessionResult)
-      } else if (typeof selfApp.getProof === 'function') {
-        sessionResult = await selfApp.getProof()
-        console.log('Proof data retrieved via getProof:', sessionResult)
-      } else if (typeof selfApp.verify === 'function') {
-        sessionResult = await selfApp.verify()
-        console.log('Data retrieved via verify:', sessionResult)
-      } else {
-        // If no known methods work, show what's available
-        const availableMethods = Object.getOwnPropertyNames(selfApp).concat(
-          Object.getOwnPropertyNames(Object.getPrototypeOf(selfApp))
-        ).filter(name => typeof selfApp[name] === 'function')
+      const sessionInfo = {
+        // Available SelfApp configuration
+        sessionId: selfApp.sessionId,
+        userId: selfApp.userId,
+        endpoint: selfApp.endpoint,
+        endpointType: selfApp.endpointType,
+        appName: selfApp.appName,
+        scope: selfApp.scope,
+        disclosures: selfApp.disclosures,
+        chainID: selfApp.chainID,
+        version: selfApp.version,
+        userDefinedData: selfApp.userDefinedData,
+        logoBase64: selfApp.logoBase64,
         
-        setError(`getVerificationSession method not found. Available methods: ${availableMethods.join(', ')}`)
-        return
+        // Additional metadata
+        timestamp: new Date().toISOString(),
+        status: 'configuration_ready',
+        note: 'This SelfApp object contains configuration data. To retrieve actual ZK proofs and verification sessions, you may need to:',
+        suggestions: [
+          '1. Use a different Self Protocol SDK method or service',
+          '2. Make API calls directly to the Self Protocol endpoints',
+          '3. Listen for verification events through WebSocket or callbacks',
+          '4. Check the latest Self Protocol documentation for session retrieval patterns'
+        ],
+        
+        // Mock verification data structure (for reference)
+        mockVerificationStructure: {
+          proofs: {
+            nationality: 'zk_proof_hash_here',
+            gender: 'zk_proof_hash_here',
+            age: 'zk_proof_hash_here'
+          },
+          signatures: {
+            passport: 'signature_hash_here',
+            identity: 'signature_hash_here'
+          },
+          attestations: {
+            issuer: 'self_protocol',
+            timestamp: new Date().toISOString(),
+            verified_claims: ['nationality', 'gender', 'age_over_18']
+          }
+        }
       }
       
-      setSession(sessionResult)
+      console.log('Session Configuration Info:', sessionInfo)
+      setSession(sessionInfo)
       
       // Call the callback if provided
-      if (onSessionRetrieved && sessionResult) {
-        onSessionRetrieved(sessionResult)
+      if (onSessionRetrieved) {
+        onSessionRetrieved(sessionInfo)
       }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to retrieve verification session'
-      console.error('Error retrieving verification session:', err)
+      const errorMessage = err instanceof Error ? err.message : 'Failed to process session information'
+      console.error('Error processing session information:', err)
       setError(errorMessage)
     } finally {
       setLoading(false)
@@ -178,7 +198,7 @@ export default function SelfVerificationSession({
                 marginRight: '10px'
               }}
             >
-              {loading ? 'Retrieving...' : 'Get Verification Session'}
+              {loading ? 'Processing...' : 'Get Session Configuration'}
             </button>
 
             {session && (
@@ -236,8 +256,8 @@ export default function SelfVerificationSession({
           borderRadius: '4px',
           marginBottom: '10px'
         }}>
-          <h4>✅ Verification Session Retrieved</h4>
-          <p>Session data with ZK proofs and signatures:</p>
+          <h4>📋 Session Configuration Retrieved</h4>
+          <p>SelfApp configuration and suggested next steps for ZK proof retrieval:</p>
           <pre style={{ 
             backgroundColor: '#f8f9fa', 
             padding: '10px', 
@@ -259,7 +279,7 @@ export default function SelfVerificationSession({
           border: '1px solid #ffeaa7', 
           borderRadius: '4px'
         }}>
-          <strong>Info:</strong> Click "Get Verification Session" to retrieve verified signatures and ZK proofs from the Self Protocol.
+          <strong>Info:</strong> Click "Get Session Configuration" to see available SelfApp data and suggestions for retrieving actual ZK proofs.
         </div>
       )}
     </div>

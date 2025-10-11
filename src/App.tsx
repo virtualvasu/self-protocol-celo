@@ -3,16 +3,9 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import QRSelf from './QRSelf'
-import SelfVerificationSession from './SelfVerificationSession'
 
 function App() {
   const [count, setCount] = useState(0)
-  const [sessionData, setSessionData] = useState<any | null>(null)
-
-  const handleSessionRetrieved = (session: any) => {
-    setSessionData(session)
-    console.log('Session data received in App:', session)
-  }
 
   return (
     <>
@@ -31,22 +24,6 @@ function App() {
         <h2>Identity Verification</h2>
         <QRSelf />
       </div>
-      
-      {/* Separate component for retrieving verified session signatures */}
-      <div className="card">
-        <h2>Get Verification Session</h2>
-        <SelfVerificationSession 
-          onSessionRetrieved={handleSessionRetrieved}
-        />
-      </div>
-      
-      {sessionData && (
-        <div className="card">
-          <h2>Session Data Summary</h2>
-          <p>✅ Verification session retrieved successfully!</p>
-          <p>You can now use this data for access control or send it to your backend.</p>
-        </div>
-      )}
       
       <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
