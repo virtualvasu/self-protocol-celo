@@ -9,14 +9,14 @@ export default function QRSelf() {
     
     const app = new SelfAppBuilder({
       version: 2,
-      appName: import.meta.env.VITE_SELF_APP_NAME || 'Test Self App',
-      scope: import.meta.env.VITE_SELF_SCOPE || 'test-self-scope',
+      appName: 'Self Protocol Celo',
+      scope: 'celo-verification',
       endpoint: '0x3dd3981F77E91602648f5E2C876176C5F72ACeDe',
       logoBase64: 'https://i.postimg.cc/mrmVf9hm/self.png',
       userId,
       endpointType: 'staging_celo',
       userIdType: 'hex',
-      userDefinedData: 'Hello from the Docs!!',
+      userDefinedData: 'Celo Contract Verification',
       disclosures: {
         minimumAge: 18,
         excludedCountries: [countries.CUBA, countries.IRAN, countries.NORTH_KOREA, countries.RUSSIA],
@@ -28,19 +28,10 @@ export default function QRSelf() {
     setSelfApp(app)
   }, [])
 
-  const handleSuccessfulVerification = async () => {
-    console.log('Verified!')
-    
-    if (selfApp) {
-      try {
-        // Try to get the verification session/zk proofs
-        const session = await selfApp.getVerificationSession()
-        console.log('ZK Proofs and Session:', session)
-      } catch (error) {
-        console.error('Error getting ZK proofs:', error)
-        console.log('SelfApp object:', selfApp)
-      }
-    }
+  const handleSuccessfulVerification = () => {
+    console.log('Verification successful!')
+    console.log('Session ID:', selfApp?.sessionId)
+    console.log('Endpoint:', selfApp?.endpoint)
   }
 
   return (
@@ -50,7 +41,7 @@ export default function QRSelf() {
           selfApp={selfApp}
           onSuccess={handleSuccessfulVerification}
           onError={() => {
-            console.error('Error: Failed to verify identity')
+            console.error('Verification failed')
           }}
         />
       ) : (

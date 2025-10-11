@@ -17,11 +17,11 @@ function App() {
           <img src={reactLogo} className="logo react" alt="React logo" />
         </a>
       </div>
-      <h1>Vite + React</h1>
+      <h1>Self Protocol + Celo</h1>
       
-      {/* Self Protocol QR Code Component */}
+      {/* Simple QR Code Component */}
       <div className="card">
-        <h2>Identity Verification</h2>
+        <h2>Verify with Self Protocol</h2>
         <QRSelf />
       </div>
       
