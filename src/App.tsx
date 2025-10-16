@@ -3,6 +3,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import QRSelf from './QRSelf'
+import VerifyUser from './VerifyUser'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -18,13 +19,15 @@ function App() {
         </a>
       </div>
       <h1>Self Protocol + Celo</h1>
-      
+
       {/* Simple QR Code Component */}
       <div className="card">
         <h2>Verify with Self Protocol</h2>
         <QRSelf />
+        {/* Verification checker component */}
+        <VerifyUser />
       </div>
-      
+
       <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
