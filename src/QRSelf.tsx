@@ -16,11 +16,11 @@ export default function QRSelf() {
     const app = new SelfAppBuilder({
       version: 2,
       appName: 'Self Protocol Celo',
-      scope: 'celo-verification',
-      endpoint: '0x3dd3981F77E91602648f5E2C876176C5F72ACeDe',
+      scope: 'my-webapp-v1',
+      endpoint: '0x3ab0dCEF4F1A3d005B68F2527F96C47FAb656BAC',
       logoBase64: 'https://i.postimg.cc/mrmVf9hm/self.png',
       userId,
-      endpointType: 'staging_celo',
+      endpointType: 'celo',
       userIdType: 'hex',
       userDefinedData: 'Celo Contract Verification',
       disclosures: {
